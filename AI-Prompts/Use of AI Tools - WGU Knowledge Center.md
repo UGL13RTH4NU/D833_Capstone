@@ -1,4 +1,4 @@
-3.2.2. Use of Artificial Intelligence (AI) Tools
+# 3.2.2. Use of Artificial Intelligence (AI) Tools
 
 ![Community Administrator][image1] [kthometz](https://cm.wgu.edu/t5/user/viewprofilepage/user-id/23) posted on ‎10-13-2025 06:00 PM ‎10-20-2026 12:59 PM
 
