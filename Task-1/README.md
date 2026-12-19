@@ -9,4 +9,4 @@ Just want to show what the requirements were when I did the D833 Capstone class.
 ## Hint 2
 
 - Recall your CySA+ exam experience. What was the primary thing you saw and did during the exam? 
-  - (subhint) they did not put documentation about Kibana in their for no reason.
+  - (subhint) they did not put documentation about Kibana in there for no reason.
