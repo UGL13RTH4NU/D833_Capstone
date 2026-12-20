@@ -1,3 +1,5 @@
+# Elastic & Kibana
+
 **Kibana is primarily the graphical user interface (GUI), not the SIEM itself.** However, Kibana hosts the applications through which you interact with the SIEM.
 
 **Elastic Security** is the actual security solution that provides SIEM functionality, using several components of the Elastic Stack working together.
