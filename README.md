@@ -12,7 +12,7 @@ For those going through the Task 1 Workplace Experience Lab, I suggest you view 
 
 ## My Thoughts on the Lab Experinece
 
-It was very daunting going in there mostly blind with no practical experience and with minimal instructions. I'm not going to give the answers away (beyond the hints I provided above) and ruin anyone's experience.
+It was very daunting going in there mostly blind - with no practical experience and with minimal instructions. I'm not going to give the answers away (beyond the hints I provided above) and ruin anyone's experience.
 
 My overall impression is that I liked the lab experience. It took me 2 tries to complete it - ~8 hours or so. As someone with no experience I found it humbling in a way that none of the other courses were. It really showed me what I don't know or have (experience). I tilted at windmills a number of times in the lab. The final answer for the completion emails was simpler than I would have expected, which makes the time I spent in their a little frustrating. But I'm not ungrateful for the experience. Now for the easy part - I hope - writing the papers...
 
