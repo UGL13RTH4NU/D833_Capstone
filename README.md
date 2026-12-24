@@ -18,6 +18,6 @@ My overall impression is that I liked the lab experience. It took me 2 tries to 
 
 My bottom line: I know I'm not ready to be let loose on a blue team assignment without supervision, and I have a better idea of my own limitations. And I think that's valuable knowledge to have if I choose to seek employment in this field.
 
-Now for the easy part - I hope - writing the papers...
+Now for the easy part - I hope... writing the papers...
 
 Scott - December 2026
