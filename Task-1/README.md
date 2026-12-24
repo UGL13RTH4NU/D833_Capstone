@@ -1,6 +1,6 @@
 # Task 1
 
-Just want to show what the requirements were when I did the D833 Capstone class. Adding some of the descriptors Task requirements here for that.
+Some basic hints for the lab. They seem simple, but they helped me when trying to figure things out.
 
 ## Hint 1
 
