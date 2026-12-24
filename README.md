@@ -1,4 +1,4 @@
-# D833 BSCSIA Cybersecurity Capstone - Lab
+# D833v2 BSCSIA Cybersecurity Capstone - Lab
 
 Some of my thoughts on the WGU D833 Capstone. This is my perspective as a student with no practical work experience in the field. For the folks with experience, I expect this lab will be very easy for you - as long as you don't overdo it. This isn't meant to be a guide or walk-through for those taking this class. I saw guides on Reddit that are easy enough to search/find. And thankfully, the Guide I found - the Redditor was kind enough to not spoil the experience by giving away the answers. 
 
@@ -20,3 +20,4 @@ My bottom line: I know I'm not ready to be let loose on a blue team assignment w
 
 Now for the easy part - I hope - writing the papers...
 
+Scott - December 2026
