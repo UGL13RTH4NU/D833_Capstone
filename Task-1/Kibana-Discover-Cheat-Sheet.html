@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kibana Discover | A beginner’s cheat sheet</title><style>
+*{box-sizing:border-box}
+:root{--ink:#142f49;--accent:#006b65;--pale:#e6f5f0;--line:#cfdee2;--muted:#40596d;--blue:#164a80}
+body{margin:0;background:#e5edf1;color:var(--ink);font:16px/1.4 'Lato',Arial,sans-serif}
+main{max-width:1020px;margin:auto;padding:1px 12px 25px}
+nav{background:#112f48;color:white;position:sticky;top:0;z-index:3}
+nav>div{max-width:990px;padding:10px 14px;margin:auto;display:flex;align-items:center;gap:8px;overflow:auto}
+nav a,nav button{flex-shrink:0;color:#fff;padding:6px 9px;border-radius:4px;background:transparent;font-size:14px;text-decoration:none}
+nav button{margin-left:auto;border:1px solid #a8d0d6}
+nav a:hover,nav button:hover{background:#27526b}
+article{background:white;padding:36px 42px 23px;margin:20px auto;box-shadow:0 3px 10px #10233710;scroll-margin-top:66px}
+header,footer,.labhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:9px;font-size:.76em;font-weight:bold;letter-spacing:.085em}
+header span{text-align:right;color:var(--muted)}
+h1{font-size:2.08em;letter-spacing:-.032em;line-height:1.12;margin:.5em 0 .2em}
+h2{font-size:1.31em;line-height:1.16;margin:1.08em 0 .46em;letter-spacing:-.012em}
+p{margin:.4em 0}.lead{color:var(--muted);font-size:1.06em;margin:0 0 .8em}
+code{font: .90em/1.25 'Consolas','DejaVu Sans Mono',monospace;color:#0d4f76;overflow-wrap:anywhere}
+.scroll{overflow:auto}
+table{border-spacing:0;border-collapse:collapse;width:100%;font-size:.97em;line-height:1.29}
+th,td{padding:.55em .72em;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-weight:bold;color:white;background:#183d59;font-size:.95em}
+tbody tr:nth-child(even){background:#f2f6f8}
+td:first-child{width:28%;font-weight:bold}td:nth-child(2){width:28%}
+td:first-child code{font-weight:normal}
+.compact td:first-child{width:21%}.compact td:nth-child(2){width:39%}
+aside{padding:.75em .9em;border-left:4px solid #138575;background:var(--pale);margin-top:1em;line-height:1.35}
+aside b{color:#005a50;margin-right:.2em}
+footer{color:var(--muted);border-top:1px solid var(--line);font-size:.82em;margin-top:1.5em;padding-top:.8em}
+footer b{white-space:nowrap}
+.model{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:1.1em 0}
+.model>div{padding:11px 12px;background:#edf3f8;border-top:3px solid #4876a2}
+.model>div:nth-child(2){background:#e4f4ef;border-color:#118172}
+.model>div:nth-child(3){background:#fff3e4;border-color:#c47016}
+.model b{display:block;margin-bottom:3px;font-size:1.08em}
+.demo th,.demo td{white-space:nowrap;width:auto!important;padding:.57em .65em}
+.demo td{font-weight:normal;font-family:Consolas,'DejaVu Sans Mono',monospace;font-size:.9em}
+.demo td:last-child{background:#fff2df;color:#693806}
+.demo th:last-child{background:#894c11}
+.demo th{font-family:Consolas,'DejaVu Sans Mono',monospace;font-weight:normal;font-size:.88em}
+.print{display:none}
+.lab{padding:15px;background:#f1f6f8;border:1px solid var(--line);margin-top:12px}
+.lab table{background:white;min-width:550px}.lab h3{margin:0;font-size:1em}
+button,select{font:inherit;color:var(--ink);cursor:pointer;padding:6px 10px;border:1px solid #839bac;background:white;border-radius:4px}
+button:hover{background:#e2f0f6}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d48828;outline-offset:2px}
+label{display:inline-flex;gap:5px;align-items:center}
+input{accent-color:var(--accent);height:17px;width:17px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:.8em 0}
+#result{margin:.55em 0 0;color:#034f4a}
+.lab .count{color:#006258;font-weight:bold}.lab label,.lab select{font-size:.93em}
+.demo .dest{background:#fff2df;color:#693806}.demo.noip :is(td,th):last-child{background:inherit;color:inherit}
+.demo.noip th:last-child{background:#183d59;color:white}
+.kql td:first-child{width:52%}.kql td:nth-child(2){width:48%}
+.diagnose td:first-child{width:25%}.diagnose td:nth-child(2){width:75%}
+a{color:var(--accent);text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.4em 1.2em;font-size:.94em}
+#p2 table:last-child td:first-child code,#p3 td:first-child code{font-size:.9em}
+.wide td:first-child{width:36%}.wide td:nth-child(2){width:23%}
+.small{font-size:.94em;color:var(--muted)}
+@media screen and (max-width:740px){
+ main{padding:0 6px}article{padding:22px 14px;margin:9px 0}
+ .model{grid-template-columns:1fr;gap:7px}h1{font-size:1.78em}
+ header{font-size:.67em}
+ table:not(.demo),table:not(.demo) :is(tbody,td,tr){display:block;width:100%!important}
+ table:not(.demo) thead{display:none}
+ table:not(.demo) tr{padding:9px 10px;border-bottom:1px solid var(--line)}
+ table:not(.demo) td{padding:2px;border:0}table:not(.demo) td:first-child{color:var(--accent);font-weight:700}
+ table:not(.demo) td:nth-child(2):not(:last-child){font-weight:bold}
+ .lab{padding:10px}.controls{gap:8px}select{max-width:100%} .controls label{flex-wrap:wrap}
+}
+@page{size:letter;margin:0}
+@media print{
+ body{font:10.45pt/1.30 Arial,sans-serif;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{padding:0;max-width:none}
+ article{position:relative;width:8.5in;height:11in;margin:0;padding:.39in .46in .40in;box-shadow:none;break-after:page}
+ article:last-child{break-after:auto}
+ footer{position:absolute;left:.46in;right:.46in;bottom:.29in}
+ nav,.screen{display:none!important}.print{display:block}
+ h1{font-size:24pt}h2{font-size:14.3pt;margin:.97em 0 .39em}
+ header{font-size:8.5pt}td,th{padding:.45em .6em}
+ table{font-size:10.1pt;line-height:1.25}code{font-size:.9em}
+ .scroll{overflow:visible}.model{gap:10px}.model>div{padding:9px 10px}
+ .demo td,.demo th{padding:.55em .6em}
+ .links{font-size:9.5pt}
+}
+@media print{
+:is(#p2,#p3) td:nth-child(2){width:22%}
+:is(#p2,#p3) table:not(.wide) td:first-child{width:27%}
+:is(#p2,#p3) td,:is(#p2,#p3) th{padding:.34em .5em}
+:is(#p2,#p3) h2{margin:.75em 0 .32em}
+#p4 .kql td:first-child{width:45%}
+#p4 .kql td:nth-child(2){width:55%}
+#p4 td{padding:.4em .55em}
+#p4 h2{margin-top:.78em}
+}
+</style><body><nav><div><a href="#p1">1 &nbsp;Start here</a><a href="#p2">2 &nbsp;Time, source & identity</a><a href="#p3">3 &nbsp;Processes, files & traffic</a><a href="#p4">4 &nbsp;KQL & troubleshooting</a><button onclick="window.print()">Print guide</button></div></nav><main><article id="p1"><header><b>DISCOVER &nbsp; / &nbsp; KIBANA QUERY LANGUAGE</b><span>01 &nbsp; START HERE</span></header><h1>Kibana Discover cheat sheet</h1><p class="lead">One row represents one stored document. A field is a named piece of information in that document. A column lets you compare the same field across rows.</p><div class="model"><div><b>1 &nbsp; Set the scope</b>Which logs and dates? Choose a data view and a time range.</div><div><b>2 &nbsp; Filter rows</b>Which records should stay? Use the query bar or a filter.</div><div><b>3 &nbsp; Choose columns</b>What do you want to see? Show fields side by side.</div></div><h2>Your first search in Discover</h2><div class="scroll"><table class="compact"><thead><tr><th>Goal</th><th>What to do</th><th>What to watch for</th></tr></thead><tbody><tr><td>Choose the records</td><td>Open Discover in KQL mode. Choose a data view that includes the logs you need.</td><td>The time picker uses the data view’s time field. For older logs, set fixed start and end times. Check the date and time zone.</td></tr><tr><td>Inspect one row</td><td>Expand a row and look at its fields. Search the sidebar for a name such as <code>host.name</code>.</td><td>Searching the sidebar narrows the field list. The query bar above the results filters documents.</td></tr><tr><td>Build the table</td><td>Use the plus beside a field name to add it. Drag headers to reorder. Sort the time column oldest first to follow a sequence.</td><td>Try <code>@timestamp</code>, <code>host.name</code>, <code>event.dataset</code> and <code>event.action</code>. If action is empty, try <code>message</code>.</td></tr><tr><td>Narrow the results</td><td>Use “Filter for value” on a cell to keep matches. “Filter out value” excludes them. Check the filters above the table.</td><td>Filter pills combine with your query. A row must match both. Disable a pill to test its effect or remove it with ×.</td></tr><tr><td>Tidy the view</td><td>Remove a field under Selected fields. Clear all selected fields to return to the default summary in most versions.</td><td>Adding a column may replace Summary. The other fields are still available when you expand a row.</td></tr></tbody></table></div><h2>What happens when you add a destination IP?</h2><p>These four fictional records come from the server <code>print-02</code>. A dash means the example has no value for that field. The print service starts, opens a file, tries to contact a printer and exits.</p><div class="print"><div class="scroll"><table class="demo"><thead><tr><th>@timestamp</th><th>event.action</th><th>process.name</th><th>process.pid</th><th>destination.ip</th></tr></thead><tbody><tr><td>09:41:01</td><td>start</td><td>print-service</td><td>782</td><td>—</td></tr><tr><td>09:41:02</td><td>open</td><td>print-service</td><td>782</td><td>—</td></tr><tr><td>09:41:03</td><td>connect</td><td>print-service</td><td>782</td><td>192.0.2.24</td></tr><tr><td>09:41:04</td><td>exit</td><td>print-service</td><td>782</td><td>—</td></tr></tbody></table></div><aside><b>Adding the column keeps all four rows.</b> You see one address and three blanks. Filter with <code>destination.ip:&nbsp;*</code> and only the connection row remains. Remove the IP column while the filter is active and you still have one row. Clear the filter to bring back the other three.</aside></div><div class="lab screen"><div class="labhead"><h3>Practice with four records</h3><button id="reset">Reset</button></div>
+<p>Check <b>destination.ip</b>, then choose <b>Has a destination IP</b>. Uncheck the column and watch the count.</p>
+<div class="controls" id="cols"></div>
+<div class="controls"><label for="filter">Row filter <select id="filter"><option>All records</option><option>Has a destination IP</option><option>Missing a destination IP</option><option>File opened</option></select></label><code id="query"></code><span id="count" class="count" aria-live="polite"></span></div>
+<div class="scroll"><table class="demo" id="example"></table></div><p id="result" aria-live="polite"></p></div><footer><span>Classic Discover • Fictional examples • Controls vary by Kibana version</span><b>1 &nbsp;/&nbsp; 4</b></footer></article><article id="p2"><header><b>DISCOVER &nbsp; / &nbsp; KIBANA QUERY LANGUAGE</b><span>02 &nbsp; TIME, SOURCE & IDENTITY</span></header><h1>Who did what, where and when?</h1><p class="lead">Start with time, host and source. Then add the field that answers your next question. Field names follow Elastic Common Schema (ECS) where available. Each log source supplies its own subset.</p><h2>Where did this record come from?</h2><div class="scroll"><table class=""><thead><tr><th>Field</th><th>When to add it</th><th>What to expect and check</th></tr></thead><tbody><tr><td><code>@timestamp</code><br><code>event.created</code></td><td>Put events in order or investigate a delay.</td><td>Compare when the event occurred with when the collector first read it. Check how the source sets both times.</td></tr><tr><td><code>host.name</code><br><code>host.ip</code></td><td>Group rows by computer.</td><td>One host may have several IPs. A remote client can appear under <code>source.ip</code> instead.</td></tr><tr><td><code>agent.name</code><br><code>agent.type</code></td><td>Identify the collector.</td><td>The collector’s name and type, such as <code>filebeat</code>. It may serve many hosts.</td></tr><tr><td><code>event.module</code><br><code>event.dataset</code></td><td>Separate mixed log sources.</td><td>A module such as <code>nginx</code> can supply several datasets. One example is <code>nginx.access</code>.</td></tr><tr><td><code>log.file.path</code></td><td>Find the log that supplied the row.</td><td>A path like <code>/var/log/app.log</code>. Records collected through an API or event channel may have no log file path.</td></tr></tbody></table></div><h2>What does this row describe?</h2><div class="scroll"><table class=""><thead><tr><th>Field</th><th>When to add it</th><th>What to expect and check</th></tr></thead><tbody><tr><td><code>event.category</code><br><code>event.type</code></td><td>Group similar activity.</td><td>Category is broad, such as <code>process</code>. Type gives a narrower label like <code>start</code>. A row can have several labels.</td></tr><tr><td><code>event.action</code><br><code>event.outcome</code></td><td>Compare an action with its result.</td><td>Action names vary by source. Outcome can be <code>success</code>, <code>failure</code>, <code>unknown</code> or absent. Success applies only to the operation the source reported.</td></tr><tr><td><code>event.code</code><br><code>event.provider</code></td><td>Interpret a numbered event.</td><td>Read the code with the provider that defined it. Different providers can reuse the same number.</td></tr><tr><td><code>message</code></td><td>Read the event in context.</td><td>Often a readable description. A structured record may have no message. Expand the row to see its other fields.</td></tr></tbody></table></div><h2>Which account was involved?</h2><div class="scroll"><table class=""><thead><tr><th>Field</th><th>When to add it</th><th>What to expect and check</th></tr></thead><tbody><tr><td><code>user.name</code><br><code>user.domain</code><br><code>user.id</code></td><td>Compare identities across rows.</td><td>A name, domain and ID. A service can use its own account. The name alone cannot identify a person.</td></tr><tr><td><code>user.target.name</code><br><code>user.effective.name</code></td><td>Check each account’s role.</td><td>Target can identify the account being changed. Effective can name the account whose privileges were requested. Check the outcome to see if the change succeeded.</td></tr></tbody></table></div><aside><b>Read the prefixes.</b> If an administrator resets Lee’s password, the actor and the target are different. Expand the event and look for both roles before filtering for Lee.</aside><footer><span>Elastic Common Schema • Base, event, host, agent, log and user fields</span><b>2 &nbsp;/&nbsp; 4</b></footer></article><article id="p3"><header><b>DISCOVER &nbsp; / &nbsp; KIBANA QUERY LANGUAGE</b><span>03 &nbsp; PROCESSES, FILES & TRAFFIC</span></header><h1>Which columns fit the question?</h1><p class="lead">Keep the time and host visible. Pick one group below, then remove columns as they stop helping. To follow one program across different kinds of records, try filtering by host, time and process ID.</p><h2>What ran, and what did it touch?</h2><div class="scroll"><table class=""><thead><tr><th>Field</th><th>When to add it</th><th>What to expect and check</th></tr></thead><tbody><tr><td><code>process.name</code><br><code>process.executable</code></td><td>Identify the program.</td><td>A short name and full program path. Identical names can occur in different folders.</td></tr><tr><td><code>process.command_line</code><br><code>process.args</code></td><td>Check how it started.</td><td>Launch text or arguments may be missing or masked. A path may be just an argument. Check for a file event to verify access.</td></tr><tr><td><code>process.pid</code><br><code>process.parent.pid</code></td><td>Find a program and its children.</td><td>Match a child’s parent ID to a process ID (PID) on that host at that time. PIDs repeat. Use <code>process.entity_id</code> when available.</td></tr><tr><td><code>file.path</code><br><code>file.name</code></td><td>Identify the file involved.</td><td>An open event might name <code>/docs/menu.pdf</code> here. The log recording that action might be <code>/var/log/app.log</code> in <code>log.file.path</code>.</td></tr></tbody></table></div><h2>Which systems communicated?</h2><div class="scroll"><table class=""><thead><tr><th>Field</th><th>When to add it</th><th>What to expect and check</th></tr></thead><tbody><tr><td><code>source.ip</code><br><code>source.port</code></td><td>Locate the sending endpoint.</td><td>The sender’s address and port. A reply may swap the source and destination. An IP alone cannot identify a user.</td></tr><tr><td><code>destination.ip</code><br><code>destination.port</code></td><td>Locate the receiving endpoint.</td><td>The intended address and port. A port suggests a service. Check the result to verify a connection.</td></tr><tr><td><code>network.transport</code><br><code>network.direction</code></td><td>Read the protocol and direction.</td><td>Values such as <code>tcp</code> and <code>outbound</code>. Check the reporting host or sensor to understand its point of view.</td></tr><tr><td><code>http.request.method</code><br><code>url.path</code><br><code>http.response.status_code</code></td><td>Read a web request.</td><td>For example, <code>GET</code>, <code>/menu</code> and <code>200</code>. A 200 response alone cannot prove a print job finished. Some sources put all three in <code>message</code>.</td></tr></tbody></table></div><h2>Windows and Linux fields</h2><div class="scroll"><table class="wide"><thead><tr><th>Source-specific fields</th><th>When to add them</th><th>What to expect and check</th></tr></thead><tbody><tr><td><code>winlog.computer_name</code><br><code>winlog.channel</code><br><code>winlog.provider_name</code></td><td>Read a Windows event in context.</td><td>Originating computer, log and provider. A different host may forward the event.</td></tr><tr><td><code>winlog.record_id</code><br><code>winlog.event_data.TargetUserName</code></td><td>Find an entry or target account.</td><td>Record ID locates one entry in a log. Event code gives its type. A target account may be absent.</td></tr><tr><td><code>auditd.message_type</code><br><code>auditd.session</code><br><code>user.audit.name</code></td><td>Trace Linux activity.</td><td>Audit record type, session number and login identity when resolved. Keep host and time in scope. The current user can differ from the original login identity.</td></tr></tbody></table></div><footer><span>ECS, Winlogbeat and Auditbeat • Check actual names in an expanded document</span><b>3 &nbsp;/&nbsp; 4</b></footer></article><article id="p4"><header><b>DISCOVER &nbsp; / &nbsp; KIBANA QUERY LANGUAGE</b><span>04 &nbsp; KQL & TROUBLESHOOTING</span></header><h1>Filter without losing context</h1><p class="lead">KQL means Kibana Query Language here. Run one example at a time in Discover’s KQL query bar. Replace sample values with values you see in your own data.</p><h2>Seven ways to narrow a search</h2><div class="scroll"><table class="kql"><thead><tr><th>KQL example</th><th>What it keeps</th></tr></thead><tbody><tr><td><code>host.name: "print-02"</code></td><td>Match one host. Copy its spelling and capitalization from a row.</td></tr><tr><td><code>event.action: ("start" OR "exit")</code></td><td>Keep either action. Parentheses group the alternatives under one field.</td></tr><tr><td><code>host.name: "print-02" AND process.pid: 782</code></td><td>Require both conditions in the same document. Limit the time range to avoid reused IDs.</td></tr><tr><td><code>destination.ip: *</code></td><td>Keep documents with an indexed value for this field. For text fields, even an empty string can count as present.</td></tr><tr><td><code>NOT destination.ip: *</code></td><td>Inspect the other rows. These can include useful process and file records.</td></tr><tr><td><code>http.response.status_code >= 400</code></td><td>Find numeric status codes of 400 or higher. This requires a field mapped as a number.</td></tr><tr><td><code>message: "paper jam"</code></td><td>Search for a phrase in the message. Text analysis can affect matching. Other fields may carry the detail instead.</td></tr></tbody></table></div><aside><b>Watch what NOT includes.</b> <code>NOT event.outcome: "success"</code> also keeps records with no outcome. If you want explicit failures, use <code>event.outcome: "failure"</code>.</aside><h2>Why did my results change?</h2><div class="scroll"><table class="diagnose"><thead><tr><th>Symptom</th><th>First checks</th></tr></thead><tbody><tr><td>Zero hits</td><td>Check the data view, time range, time zone and KQL mode. Clear the query and disable filter pills, including pinned ones. Add conditions back one at a time.</td></tr><tr><td>Blank cells</td><td>Expand one blank row. Look for the value in a different field or in <code>message</code>. Try a separate <code>field: *</code> search. A blank alone cannot rule out the activity.</td></tr><tr><td>Too many hits</td><td>Add <code>event.dataset</code> and <code>event.action</code> as columns. Click a field name in the sidebar to preview common values. One real-world action can generate many documents.</td></tr><tr><td>A related row vanished</td><td>Check whether your filter requires a field the other row lacks. Keep the host and time window, then relax that condition. Compare nearby records.</td></tr><tr><td>No field statistics</td><td>Open a few rows and inspect their fields directly. Check the selected view and time range. An empty summary alone says little about individual documents.</td></tr></tbody></table></div><h2>Elastic reference links</h2><div class="links"><a href="https://www.elastic.co/docs/explore-analyze/discover/document-explorer">Discover columns</a><a href="https://www.elastic.co/docs/explore-analyze/discover/explore-fields">Fields</a><a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql">KQL</a><a href="https://www.elastic.co/docs/reference/ecs/ecs-field-reference">ECS field guide</a><a href="https://www.elastic.co/docs/reference/beats/winlogbeat/exported-fields-winlog">Windows</a><a href="https://www.elastic.co/docs/reference/beats/auditbeat/exported-fields-auditd">Linux audit</a></div><footer><span>Personal study guide • Created with ChatGPT • Examples use fictional records</span><b>4 &nbsp;/&nbsp; 4</b></footer></article></main>
+<script>
+const fields=['@timestamp','event.action','process.name','process.pid','destination.ip'];
+const records=[['09:41:01','start','print-service',782,null],['09:41:02','open','print-service',782,null],['09:41:03','connect','print-service',782,'192.0.2.24'],['09:41:04','exit','print-service',782,null]];
+const get=id=>document.getElementById(id);
+let selected;
+const queries=['','destination.ip: *','NOT destination.ip: *','event.action: "open"'];
+function draw(){
+const f=get('filter').selectedIndex;
+const rows=records.filter(r=>[true,r[4]!=null,r[4]==null,r[1]=='open'][f]);
+get('query').textContent=queries[f];
+get('count').textContent=rows.length+' of 4 rows';
+const show=fields.map((x,i)=>i).filter(i=>selected[i]);
+const line=(r,tag)=>'<tr>'+(show.length?show.map(i=>'<'+tag+'>'+(r[i]??'—')+'</'+tag+'>').join(''):'<'+tag+'>'+(tag=='th'?'Summary':r.filter(x=>x!=null).join(' · '))+'</'+tag+'>')+'</tr>';
+const t=get('example');
+t.classList.toggle('noip',!selected[4]);
+t.innerHTML='<thead>'+line(fields,'th')+'</thead><tbody>'+rows.map(r=>line(r,'td')).join('')+'</tbody>';
+get('result').textContent=[selected[4]?'Only the connection has a destination IP. All four rows remain because you changed the columns.':'All four records are in scope. Add a column to compare another detail.',selected[4]?'The filter keeps only the connection. Hide the destination column next.':'The IP filter still applies. Select All records to bring the other three back.', 'The start, open and exit records have no indexed destination IP. These rows provide context for the connection.', 'Only the file-open record matches. It carries a process ID but no destination IP.'][f];
+if(!show.length)get('result').textContent='No columns selected. The summary shows the matching rows. Your row filter is still in effect.';
+}
+function reset(){
+selected=[true,true,true,true,false];
+get('filter').selectedIndex=0;get('cols').replaceChildren();
+fields.forEach((x,i)=>{let label=document.createElement('label'),inp=document.createElement('input');inp.type='checkbox';inp.checked=selected[i];inp.onchange=()=>{selected[i]=inp.checked;draw()};label.append(inp,x);get('cols').append(label)});draw()
+}
+get('filter').onchange=draw;get('reset').onclick=reset;reset();
+</script></body></html>
